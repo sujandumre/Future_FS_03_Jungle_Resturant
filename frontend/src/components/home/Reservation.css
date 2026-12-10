@@ -1,0 +1,245 @@
+
+.reservation-section {
+  padding: 120px 8%;
+  background: var(--color-ivory);
+}
+
+.reservation-container {
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 90px;
+  align-items: start;
+}
+
+.reservation-intro {
+  padding-top: 35px;
+}
+
+.reservation-intro h2 {
+  margin-top: 25px;
+  font-family: var(--font-heading);
+  font-size: clamp(45px, 5vw, 65px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-forest);
+}
+
+.reservation-intro h2 span {
+  color: #a17d47;
+  font-style: italic;
+}
+
+.reservation-intro > p {
+  max-width: 420px;
+  margin-top: 25px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.reservation-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.reservation-note > svg {
+  flex-shrink: 0;
+  color: #a17d47;
+}
+
+.reservation-note h4 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-forest);
+}
+
+.reservation-note p {
+  max-width: 310px;
+  margin-top: 7px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.reservation-form-wrapper {
+  padding: 45px;
+  background: white;
+  border: 1px solid rgba(16, 37, 29, 0.08);
+}
+
+.reservation-form-heading {
+  margin-bottom: 32px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e8e4da;
+}
+
+.reservation-form-heading span {
+  color: #a17d47;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.reservation-form-heading h3 {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--color-forest);
+}
+
+.reservation-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 18px;
+}
+
+.reservation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.reservation-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.reservation-field label {
+  color: var(--color-forest);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.reservation-field input,
+.reservation-field select,
+.reservation-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #dedbd2;
+  border-radius: 0;
+  outline: none;
+  background: #faf9f6;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  transition: border-color var(--transition);
+}
+
+.reservation-field input:focus,
+.reservation-field select:focus,
+.reservation-field textarea:focus {
+  border-color: var(--color-gold);
+}
+
+.reservation-field textarea {
+  resize: vertical;
+}
+
+.reservation-field small {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.reservation-submit {
+  width: 100%;
+  min-height: 55px;
+  margin-top: 30px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: none;
+  background: var(--color-forest);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.reservation-submit:hover {
+  background: #284a39;
+}
+
+.reservation-disclaimer {
+  margin-top: 17px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.reservation-success {
+  padding: 35px 10px;
+  text-align: center;
+}
+
+.reservation-success h3 {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  color: var(--color-forest);
+}
+
+.reservation-success p {
+  margin-top: 15px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.reservation-success button {
+  margin-top: 25px;
+  padding: 13px 20px;
+  border: none;
+  background: var(--color-gold);
+  color: var(--color-forest);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 950px) {
+  .reservation-section {
+    padding: 90px 7%;
+  }
+
+  .reservation-container {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .reservation-intro {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .reservation-section {
+    padding: 75px 6%;
+  }
+
+  .reservation-form-wrapper {
+    padding: 25px 18px;
+  }
+
+  .reservation-form-heading h3 {
+    font-size: 27px;
+  }
+
+  .reservation-fields {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .reservation-field.full-width {
+    grid-column: auto;
+  }
+}

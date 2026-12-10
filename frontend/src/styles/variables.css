@@ -1,29 +1,23 @@
 
 :root {
-  /* Brand colors */
   --color-forest: #10251d;
   --color-jungle: #1c2822;
   --color-gold: #c5a46d;
   --color-ivory: #f4f0e7;
   --color-white: #ffffff;
 
-  /* Text */
   --color-text-primary: #1c2822;
   --color-text-secondary: #77766f;
 
-  /* Backgrounds */
   --color-background: #f4f0e7;
   --color-background-dark: #10251d;
 
-  /* Typography */
   --font-heading: "Playfair Display", serif;
-  --font-body: "Inter", sans-serif;
+  --font-body: "DM Sans", sans-serif;
 
-  /* Layout */
   --container-width: 1200px;
   --section-spacing: 100px;
 
-  /* Effects */
   --transition: 0.3s ease;
   --border-radius: 8px;
 }

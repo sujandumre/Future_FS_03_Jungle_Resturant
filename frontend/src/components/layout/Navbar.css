@@ -1,0 +1,126 @@
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.navbar-container {
+  max-width: 1440px;
+  min-height: 88px;
+  margin: auto;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--color-ivory);
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.brand-subtitle {
+  color: var(--color-gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.navbar-links > a {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  transition: color var(--transition);
+}
+
+.navbar-links > a:hover {
+  color: var(--color-gold);
+}
+
+.navbar-booking,
+.mobile-booking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--color-gold);
+  color: var(--color-forest);
+  padding: 14px 19px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background var(--transition);
+}
+
+.navbar-booking:hover,
+.mobile-booking:hover {
+  background: var(--color-ivory);
+}
+
+.mobile-booking,
+.navbar-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .navbar-container {
+    min-height: 76px;
+  }
+
+  .navbar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--color-ivory);
+    cursor: pointer;
+  }
+
+  .navbar-booking {
+    display: none;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    padding: 25px 6% 30px;
+    background: var(--color-forest);
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  .navbar-links.active {
+    display: flex;
+  }
+
+  .navbar-links > a {
+    font-size: 14px;
+  }
+
+  .mobile-booking {
+    display: flex;
+    width: fit-content;
+    margin-top: 5px;
+  }
+}
