@@ -4,6 +4,9 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const reservationRoutes = require("./routes/reservationRoutes");
+const adminRoutes = require("./routes/adminRoutes");
+
+const billRoutes = require("./routes/billRoutes");
 dotenv.config();
 
 const app = express();
@@ -22,7 +25,8 @@ app.use(express.urlencoded({ extended: true }));
 
 // API Routes
 app.use("/api/reservations", reservationRoutes);
-
+app.use("/api/admin", adminRoutes);
+app.use("/api/bills", billRoutes);
 
 // Health check route
 app.get("/", (req, res) => {

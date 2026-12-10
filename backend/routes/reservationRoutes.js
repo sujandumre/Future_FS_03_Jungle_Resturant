@@ -6,6 +6,7 @@ const {
   createReservation,
   getReservations,
   updateReservationStatus,
+  updatePaymentStatus,
   deleteReservation,
 } = require("../controllers/reservationController");
 
@@ -18,7 +19,7 @@ router.post("/", createReservation);
 router.get("/admin", protect, getReservations);
 
 router.patch("/:id/status", protect, updateReservationStatus);
-
+router.patch("/:id/payment-status", protect, updatePaymentStatus);
 router.delete("/:id", protect, deleteReservation);
 
 module.exports = router;

@@ -1,22 +1,30 @@
 
 import { useState } from "react";
-import { ArrowUpRight, CalendarDays, Clock, Users } from "lucide-react";
+import axios from "axios";
+import { ArrowUpRight, CalendarDays, Users } from "lucide-react";
 import "./Reservation.css";
 
-function Reservation() {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    date: "",
-    time: "",
-    guests: "2",
-    occasion: "",
-    paymentMethod: "Cash",
-    message: "",
-  });
+const initialFormData = {
+  name: "",
+  phone: "",
+  email: "",
+  date: "",
+  time: "",
+  guests: "2",
+  occasion: "",
+  paymentMethod: "Cash",
+  message: "",
+};
 
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+function Reservation() {
+  const [formData, setFormData] = useState(initialFormData);
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [reservation, setReservation] = useState(null);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -25,14 +33,51 @@ function Reservation() {
       ...previous,
       [name]: value,
     }));
+
+    setError("");
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    // Temporary frontend-only confirmation.
-    // We will connect this form to the backend next.
-    setSubmitted(true);
+    if (loading) return;
+
+    setLoading(true);
+    setError("");
+
+    try {
+      const payload = {
+        ...formData,
+        name: formData.name.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
+        guests: Number(formData.guests),
+        message: formData.message.trim(),
+      };
+
+      const response = await axios.post(
+        `${API_URL}/api/reservations`,
+        payload
+      );
+
+      setReservation(response.data.reservation);
+      setSubmitted(true);
+      setFormData(initialFormData);
+    } catch (err) {
+      const message =
+        err.response?.data?.message ||
+        "Unable to submit your reservation. Please try again.";
+
+      setError(message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleNewReservation = () => {
+    setSubmitted(false);
+    setReservation(null);
+    setError("");
   };
 
   return (
@@ -84,19 +129,26 @@ function Reservation() {
           </div>
 
           {submitted ? (
-            <div className="reservation-success">
-              <h3>Thank you!</h3>
+            <div className="reservation-success" role="status">
+              <h3>Thank You!</h3>
+
               <p>
-                Your form preview is complete. Online reservation
-                submission will be enabled when we connect the
-                backend and database.
+                Your reservation request has been submitted successfully.
+                Our team will contact you to confirm your booking.
               </p>
+
+              {reservation && (
+                <p>
+                  <strong>Reservation ID:</strong>{" "}
+                  {reservation._id}
+                </p>
+              )}
 
               <button
                 type="button"
-                onClick={() => setSubmitted(false)}
+                onClick={handleNewReservation}
               >
-                Edit Reservation
+                Make Another Reservation
               </button>
             </div>
           ) : (
@@ -174,12 +226,13 @@ function Reservation() {
                     value={formData.guests}
                     onChange={handleChange}
                   >
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((number) => (
-                      <option key={number} value={number}>
-                        {number} {number === 1 ? "Guest" : "Guests"}
-                      </option>
-                    ))}
-                    {/* <option value="11+">More than 10 Guests</option> */}
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(
+                      (number) => (
+                        <option key={number} value={number}>
+                          {number} {number === 1 ? "Guest" : "Guests"}
+                        </option>
+                      )
+                    )}
                     <option value="11">11+ Guests</option>
                   </select>
                 </div>
@@ -206,6 +259,7 @@ function Reservation() {
                   <label htmlFor="paymentMethod">
                     Preferred Payment Method
                   </label>
+
                   <select
                     id="paymentMethod"
                     name="paymentMethod"
@@ -217,6 +271,7 @@ function Reservation() {
                     <option value="Khalti">Khalti</option>
                     <option value="QR">QR Payment</option>
                   </select>
+
                   <small>
                     Payment arrangements will be confirmed by the restaurant.
                   </small>
@@ -236,9 +291,22 @@ function Reservation() {
 
               </div>
 
-              <button type="submit" className="reservation-submit">
-                Submit Reservation Request
-                <ArrowUpRight size={18} />
+              {error && (
+                <p className="reservation-error" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="reservation-submit"
+                disabled={loading}
+              >
+                {loading
+                  ? "Submitting..."
+                  : "Submit Reservation Request"}
+
+                {!loading && <ArrowUpRight size={18} />}
               </button>
 
               <p className="reservation-disclaimer">

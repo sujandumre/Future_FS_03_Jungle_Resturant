@@ -172,6 +172,50 @@ const updateReservationStatus = async (req, res) => {
   }
 };
 
+const updatePaymentStatus = async (req, res) => {
+  try {
+    const { paymentStatus } = req.body;
+
+    const allowedStatuses = [
+      "Pending",
+      "Paid",
+      "Failed",
+      "Refunded",
+    ];
+
+    if (!allowedStatuses.includes(paymentStatus)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid payment status.",
+      });
+    }
+
+    const reservation = await Reservation.findByIdAndUpdate(
+      req.params.id,
+      { paymentStatus },
+      { new: true, runValidators: true }
+    );
+
+    if (!reservation) {
+      return res.status(404).json({
+        success: false,
+        message: "Reservation not found.",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Payment status updated successfully.",
+      reservation,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 // @desc    Delete a reservation
 // @route   DELETE /api/reservations/:id
 // @access  Admin
@@ -206,5 +250,6 @@ module.exports = {
   createReservation,
   getReservations,
   updateReservationStatus,
+  updatePaymentStatus,
   deleteReservation,
 };
