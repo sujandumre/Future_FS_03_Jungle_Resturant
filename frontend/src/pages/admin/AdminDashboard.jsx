@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 import {
   CalendarDays,
@@ -10,11 +11,12 @@ import {
 import { useAdmin } from "../../context/AdminContext";
 import reservationApi from "../../services/reservationApi";
 import "./AdminDashboard.css";
-
+import { getBills } from "../../services/billApi";
 function AdminDashboard() {
   const { admin, logout } = useAdmin();
 
   const [reservations, setReservations] = useState([]);
+  const [bills, setBills] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedReservation, setSelectedReservation] = useState(null);
@@ -27,19 +29,27 @@ function AdminDashboard() {
 
   // Fetch reservations
   const fetchReservations = async () => {
-    try {
-      setLoading(true);
-      setError("");
+  try {
+    setLoading(true);
+    setError("");
 
-      const response = await reservationApi.get("/admin");
+    const [reservationResponse, billResponse] = await Promise.all([
+      reservationApi.get("/admin"),
+      getBills(),
+    ]);
 
-      setReservations(response.data.reservations || []);
-    } catch (err) {
-      setError(err.response?.data?.message || "Unable to load reservations.");
-    } finally {
-      setLoading(false);
-    }
-  };
+    setReservations(reservationResponse.data.reservations || []);
+    setBills(billResponse.bills || []);
+  } catch (err) {
+    setError(
+      err.response?.data?.message ||
+      err.message ||
+      "Unable to load dashboard data."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
   useEffect(() => {
     fetchReservations();
@@ -59,6 +69,18 @@ function AdminDashboard() {
   const totalGuests = reservations.reduce(
     (total, item) => total + Number(item.guests || 0),
     0,
+  );
+   const totalBills = bills.length;
+
+const paidBills = bills.filter(
+  (bill) => bill.paymentStatus === "Paid"
+).length;
+
+const totalRevenue = bills
+  .filter((bill) => bill.paymentStatus === "Paid")
+  .reduce(
+    (total, bill) => total + Number(bill.totalAmount || 0),
+    0
   );
 
   const stats = [
@@ -82,7 +104,24 @@ function AdminDashboard() {
       value: totalGuests,
       icon: Users,
     },
+    {
+  title: "Total Bills",
+  value: totalBills,
+  icon: CalendarDays,
+},
+{
+  title: "Paid Bills",
+  value: paidBills,
+  icon: CheckCircle,
+},
+{
+  title: "Collected Revenue",
+  value: `Rs. ${totalRevenue.toLocaleString("en-IN")}`,
+  icon: Users,
+},
   ];
+
+ 
 
   // Update reservation status
   const handleStatusChange = async (reservationId, newStatus) => {
@@ -202,22 +241,50 @@ function AdminDashboard() {
 
   return (
     <div className="admin-dashboard">
-      {/* Topbar */}
-      <header className="admin-topbar">
-        <div>
-          <h2>THE JUNGLE</h2>
-          <span>ADMINISTRATION PANEL</span>
-        </div>
+      
+{/* Topbar */}
+<header className="admin-topbar">
+  <div className="admin-brand">
+    <h2>THE JUNGLE</h2>
+    <span>ADMINISTRATION PANEL</span>
+  </div>
 
-        <div className="admin-topbar-right">
-          <span>Welcome, {admin?.name || "Admin"}</span>
+  <nav className="admin-nav-links">
+    <NavLink
+      to="/admin/dashboard"
+      className={({ isActive }) =>
+        isActive ? "admin-nav-link active" : "admin-nav-link"
+      }
+    >
+      Dashboard
+    </NavLink>
 
-          <button onClick={handleLogout}>
-            <LogOut size={17} />
-            Logout
-          </button>
-        </div>
-      </header>
+    <NavLink
+      to="/admin/menu"
+      className={({ isActive }) =>
+        isActive ? "admin-nav-link active" : "admin-nav-link"
+      }
+    >
+      Menu Management
+    </NavLink>
+    <NavLink
+  to="/admin/billing"
+  className="admin-nav-link"
+>
+  Billing
+</NavLink>
+  </nav>
+
+  <div className="admin-topbar-right">
+    <span>Welcome, {admin?.name || "Admin"}</span>
+
+    <button onClick={handleLogout}>
+      <LogOut size={17} />
+      Logout
+    </button>
+  </div>
+</header>
+
 
       <main className="admin-dashboard-content">
         {/* Page heading */}

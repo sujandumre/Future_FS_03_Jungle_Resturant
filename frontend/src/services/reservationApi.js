@@ -21,4 +21,9 @@ reservationApi.interceptors.request.use((config) => {
   return config;
 });
 
+export const getAllReservations = async () => {
+  const response = await reservationApi.get("/admin");
+  return response.data;
+};
+
 export default reservationApi;

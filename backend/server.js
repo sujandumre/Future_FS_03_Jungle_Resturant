@@ -5,7 +5,7 @@ const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const reservationRoutes = require("./routes/reservationRoutes");
 const adminRoutes = require("./routes/adminRoutes");
-
+const menuRoutes = require("./routes/menuRoutes");
 const billRoutes = require("./routes/billRoutes");
 dotenv.config();
 
@@ -27,6 +27,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/bills", billRoutes);
+app.use("/api/menu", menuRoutes);
 
 // Health check route
 app.get("/", (req, res) => {

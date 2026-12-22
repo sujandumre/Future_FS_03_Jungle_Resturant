@@ -74,6 +74,24 @@ const createBill = async (req, res) => {
       };
     });
 
+
+    // Prevent duplicate bills for the same reservation
+if (billingType === "Reservation" && reservation) {
+  const existingBill = await Bill.findOne({
+    reservation,
+    billStatus: { $ne: "Cancelled" },
+  });
+
+  if (existingBill) {
+    return res.status(409).json({
+      success: false,
+      message: "A bill already exists for this reservation.",
+      existingBillId: existingBill._id,
+      invoiceNumber: existingBill.invoiceNumber,
+    });
+  }
+}
+
     const subtotal = billItems.reduce(
       (total, item) => total + item.totalPrice,
       0
@@ -173,8 +191,64 @@ const getBillById = async (req, res) => {
   }
 };
 
+
+// Update bill payment status
+const updateBillPaymentStatus = async (req, res) => {
+  try {
+    const { paymentStatus } = req.body;
+
+    const allowedStatuses = [
+      "Pending",
+      "Paid",
+      "Failed",
+      "Refunded",
+    ];
+
+    if (!allowedStatuses.includes(paymentStatus)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid payment status.",
+      });
+    }
+
+    const bill = await Bill.findById(req.params.id);
+
+    if (!bill) {
+      return res.status(404).json({
+        success: false,
+        message: "Bill not found.",
+      });
+    }
+
+    if (bill.billStatus === "Cancelled" && paymentStatus !== "Refunded") {
+      return res.status(400).json({
+        success: false,
+        message: "Cancelled bills cannot receive payment updates.",
+      });
+    }
+
+    bill.paymentStatus = paymentStatus;
+
+    await bill.save();
+
+    res.status(200).json({
+      success: true,
+      message: "Payment status updated successfully.",
+      bill,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+
+
 module.exports = {
   createBill,
   getBills,
   getBillById,
+  updateBillPaymentStatus,
 };

@@ -192,3 +192,249 @@
     height: 300px;
   }
 }
+
+
+.menu-item-count {
+  display: block;
+  margin-top: 14px;
+  color: #a58a59;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+
+
+/* =================================
+   DYNAMIC MENU SECTION
+================================= */
+
+.menu-items-section {
+  padding-top: 100px;
+  scroll-margin-top: 100px;
+}
+
+.menu-items-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 40px;
+}
+
+.menu-items-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 4vw, 48px);
+  color: #10251d;
+  margin: 14px 0;
+}
+
+.menu-items-heading h2 span {
+  color: #a58a59;
+  font-style: italic;
+}
+
+.menu-items-heading p {
+  color: #77766e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Filters */
+
+.menu-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.menu-filter {
+  border: 1px solid #c5a46d;
+  background: transparent;
+  color: #10251d;
+  padding: 11px 25px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-filter:hover,
+.menu-filter.active {
+  background: #10251d;
+  color: #f4f0e7;
+  border-color: #10251d;
+}
+
+/* Menu grid */
+
+.menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.menu-item-card {
+  background: #fff;
+  border: 1px solid #e7e2d7;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.menu-item-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(16, 37, 29, 0.09);
+}
+
+.menu-item-image {
+  height: 230px;
+  position: relative;
+  background: #e8e4d9;
+  overflow: hidden;
+}
+
+.menu-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.menu-item-card:hover .menu-item-image img {
+  transform: scale(1.05);
+}
+
+.menu-image-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a58a59;
+}
+
+.menu-item-category {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #10251d;
+  color: #f4f0e7;
+  padding: 7px 13px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.menu-item-content {
+  padding: 23px;
+}
+
+.menu-item-content h3 {
+  font-family: "Playfair Display", serif;
+  color: #10251d;
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+.menu-item-content p {
+  color: #77766e;
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 47px;
+  margin-bottom: 22px;
+}
+
+.menu-item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #e7e2d7;
+  padding-top: 18px;
+}
+
+.menu-item-price {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  color: #a58a59;
+  font-weight: 600;
+}
+
+.menu-available {
+  color: #52765b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Loading and empty states */
+
+.menu-state {
+  text-align: center;
+  padding: 55px 20px;
+  color: #77766e;
+  background: #fff;
+  border: 1px solid #e7e2d7;
+}
+
+.menu-state h3 {
+  color: #10251d;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  margin: 15px 0 8px;
+}
+
+.menu-state p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.menu-loading-icon {
+  animation: menuSpin 1s linear infinite;
+  color: #a58a59;
+}
+
+@keyframes menuSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.menu-error button {
+  margin-top: 15px;
+  padding: 10px 22px;
+  background: #10251d;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .menu-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-items-section {
+    padding-top: 65px;
+  }
+
+  .menu-items-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .menu-item-image {
+    height: 220px;
+  }
+
+  .menu-filters {
+    gap: 8px;
+  }
+
+  .menu-filter {
+    padding: 9px 17px;
+  }
+}

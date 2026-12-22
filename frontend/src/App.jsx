@@ -7,9 +7,13 @@ import About from "./components/home/About";
 import MenuPreview from "./components/home/MenuPreview";
 import Experience from "./components/home/Experience";
 import Reservation from "./components/home/Reservation";
-
+import BillingManagement from "./pages/admin/BillingManagement";
+import Contact from "./components/Contact/Contact.jsx";
+import Footer from "./components/Footer/Footer.jsx";
+import MenuManagement from "./pages/admin/MenuManagement";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+
 import { useAdmin } from "./context/AdminContext";
 
 function HomePage() {
@@ -22,7 +26,10 @@ function HomePage() {
         <MenuPreview />
         <Experience />
         <Reservation />
+        <Contact />
+        
       </main>
+      <Footer/>
     </>
   );
 }
@@ -50,6 +57,23 @@ function App() {
           }
         />
 
+        <Route
+          path="/admin/menu"
+          element={
+            <ProtectedAdminRoute>
+              <MenuManagement />
+            </ProtectedAdminRoute>
+          }
+        />
+
+<Route
+  path="/admin/billing"
+  element={
+    <ProtectedAdminRoute>
+      <BillingManagement />
+    </ProtectedAdminRoute>
+  }
+/>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

@@ -1,0 +1,239 @@
+/* =========================================
+   THE JUNGLE - PREMIUM FOOTER
+========================================= */
+
+.site-footer {
+  background: #10251D;
+  color: #F4F0E7;
+  padding: 75px 7% 0;
+  font-family: "Inter", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Footer Container */
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1.2fr 1fr;
+  gap: 55px;
+  padding-bottom: 65px;
+}
+
+/* Brand Section */
+
+.footer-brand h2 {
+  color: #C5A46D;
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+}
+
+.footer-brand > span {
+  display: inline-block;
+  color: #F4F0E7;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.footer-brand p {
+  color: rgba(244, 240, 231, 0.7);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 310px;
+  margin-bottom: 25px;
+}
+
+/* Social Media */
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-socials a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(197, 164, 109, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C5A46D;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+  background: #C5A46D;
+  color: #10251D;
+  border-color: #C5A46D;
+  transform: translateY(-4px);
+}
+
+/* Footer Headings */
+
+.footer-links h3,
+.footer-contact h3,
+.footer-hours h3 {
+  color: #C5A46D;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.footer-links h3::after,
+.footer-contact h3::after,
+.footer-hours h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 35px;
+  height: 1px;
+  background: #C5A46D;
+}
+
+/* Quick Links */
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-links a {
+  color: rgba(244, 240, 231, 0.7);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #C5A46D;
+  padding-left: 6px;
+}
+
+/* Contact Information */
+
+.footer-contact p,
+.footer-hours p {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: rgba(244, 240, 231, 0.7);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 17px;
+}
+
+.footer-contact p svg,
+.footer-hours p svg {
+  color: #C5A46D;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Opening Hours */
+
+.footer-hours span {
+  display: block;
+  color: rgba(244, 240, 231, 0.55);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Bottom Bar */
+
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(197, 164, 109, 0.2);
+  padding: 25px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-bottom p {
+  color: rgba(244, 240, 231, 0.55);
+  font-size: 12px;
+  margin: 0;
+}
+
+.footer-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #C5A46D;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-bottom a:hover {
+  color: #F4F0E7;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Large Tablets */
+
+@media (max-width: 1100px) {
+  .footer-container {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 45px;
+  }
+}
+
+/* Tablets and Mobile */
+
+@media (max-width: 650px) {
+  .site-footer {
+    padding: 55px 6% 0;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    padding-bottom: 45px;
+  }
+
+  .footer-brand h2 {
+    font-size: 26px;
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+  }
+
+  .footer-links h3,
+  .footer-contact h3,
+  .footer-hours h3 {
+    margin-bottom: 22px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 0;
+    gap: 15px;
+  }
+
+  .footer-bottom p {
+    line-height: 1.7;
+  }
+}
