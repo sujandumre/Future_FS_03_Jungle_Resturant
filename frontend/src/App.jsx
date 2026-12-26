@@ -2,38 +2,51 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/layout/Navbar";
+
 import Hero from "./components/home/Hero";
 import About from "./components/home/About";
 import MenuPreview from "./components/home/MenuPreview";
 import Experience from "./components/home/Experience";
 import Reservation from "./components/home/Reservation";
-import BillingManagement from "./pages/admin/BillingManagement";
+
 import Contact from "./components/Contact/Contact.jsx";
 import Footer from "./components/Footer/Footer.jsx";
+
+import BillingManagement from "./pages/admin/BillingManagement";
 import MenuManagement from "./pages/admin/MenuManagement";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 
 import { useAdmin } from "./context/AdminContext";
 
-function HomePage() {
+// Public Website Layout
+function WebsiteLayout({ children }) {
   return (
     <>
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <MenuPreview />
-        <Experience />
-        <Reservation />
-        <Contact />
-        
+      <main className="main-content">
+        {children}
       </main>
-      <Footer/>
+      <Footer />
     </>
   );
 }
 
+// Homepage
+function HomePage() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <MenuPreview />
+      <Experience />
+      <Reservation />
+      <Contact />
+    </>
+  );
+}
+
+// Protected Admin Route
 function ProtectedAdminRoute({ children }) {
   const { isAuthenticated } = useAdmin();
 
@@ -44,7 +57,66 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePage />} />
+
+        {/* Public Website Routes */}
+
+        <Route
+          path="/"
+          element={
+            <WebsiteLayout>
+              <HomePage />
+            </WebsiteLayout>
+          }
+        />
+
+        <Route
+          path="/about"
+          element={
+            <WebsiteLayout>
+              <About/>
+            </WebsiteLayout>
+          }
+        />
+
+        <Route
+          path="/menu"
+          element={
+            <WebsiteLayout>
+              <MenuPreview />
+            </WebsiteLayout>
+          }
+        />
+
+        <Route
+          path="/experience"
+          element={
+            <WebsiteLayout>
+              <Experience />
+            </WebsiteLayout>
+          }
+        />
+
+        <Route
+          path="/reservation"
+          element={
+            <WebsiteLayout>
+              <Reservation />
+            </WebsiteLayout>
+          }
+        />
+
+      
+
+        <Route
+          path="/contact"
+          element={
+            <WebsiteLayout>
+              <Contact />
+            </WebsiteLayout>
+          }
+        />
+
+        {/* Admin Routes */}
 
         <Route path="/admin/login" element={<AdminLogin />} />
 
@@ -66,15 +138,19 @@ function App() {
           }
         />
 
-<Route
-  path="/admin/billing"
-  element={
-    <ProtectedAdminRoute>
-      <BillingManagement />
-    </ProtectedAdminRoute>
-  }
-/>
+        <Route
+          path="/admin/billing"
+          element={
+            <ProtectedAdminRoute>
+              <BillingManagement />
+            </ProtectedAdminRoute>
+          }
+        />
+
+        {/* Invalid Routes */}
+
         <Route path="*" element={<Navigate to="/" replace />} />
+
       </Routes>
     </BrowserRouter>
   );

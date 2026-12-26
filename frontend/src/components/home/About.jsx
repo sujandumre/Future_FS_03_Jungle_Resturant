@@ -1,6 +1,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import "./About.css";
+import {Link} from "react-router-dom";
 
 function About() {
   return (
@@ -9,7 +10,7 @@ function About() {
 
         <div className="about-image-wrapper">
           <img
-            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&q=85"
+            src="./images/ourstory.png"
             alt="Elegant restaurant dining experience"
             className="about-image"
           />
@@ -43,10 +44,13 @@ function About() {
             your day, we invite you to relax and enjoy the experience.
           </p>
 
-          <a href="#menu" className="about-link">
+          {/* <a href="#menu" className="about-link">
             Discover Our Menu
             <ArrowUpRight size={18} />
-          </a>
+          </a> */}
+          <Link to="/menu" className="about-link">
+          Discover Our Menu
+          <ArrowUpRight size={18} /></Link>
 
           <div className="about-bottom-line">
             <span />

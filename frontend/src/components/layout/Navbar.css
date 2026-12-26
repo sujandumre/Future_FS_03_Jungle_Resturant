@@ -28,15 +28,15 @@
 
 .brand-name {
   font-family: var(--font-heading);
-  font-size: 25px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: 2px;
 }
 
 .brand-subtitle {
   color: var(--color-gold);
-  font-size: 9px;
-  letter-spacing: 3px;
+  font-size: 11px;
+  letter-spacing: 4px;
 }
 
 .navbar-links {
@@ -47,7 +47,7 @@
 
 .navbar-links > a {
   color: rgba(255, 255, 255, 0.85);
-  font-size: 13px;
+  font-size: 16px;
   transition: color var(--transition);
 }
 
@@ -64,7 +64,7 @@
   background: var(--color-gold);
   color: var(--color-forest);
   padding: 14px 19px;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   transition: background var(--transition);
 }
@@ -124,4 +124,19 @@
     width: fit-content;
     margin-top: 5px;
   }
+}
+
+
+.navbar-links a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--color-gold);
+}
+
+.navbar-links a.active {
+  color: var(--color-gold);
 }

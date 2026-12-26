@@ -1,51 +1,64 @@
 
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { NavLink, Link } from "react-router-dom";
 import "./Navbar.css";
-
-const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "Our Story", href: "#about" },
-  { name: "Menu", href: "#menu" },
-  { name: "Experience", href: "#experience" },
-  { name: "Contact", href: "#contact" },
-];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className="navbar">
       <div className="navbar-container">
-        <a href="#home" className="navbar-brand">
+
+        {/* Brand Logo */}
+        <Link to="/" className="navbar-brand" onClick={closeMenu}>
           <span className="brand-name">THE JUNGLE</span>
           <span className="brand-subtitle">RESTAURANT & BAR</span>
-        </a>
+        </Link>
 
+        {/* Navigation Links */}
         <nav className={`navbar-links ${menuOpen ? "active" : ""}`}>
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.name}
-            </a>
-          ))}
 
-          <a
-            href="#reservation"
+          <NavLink to="/" end onClick={closeMenu}>
+            Home
+          </NavLink>
+
+          <NavLink to="/about" onClick={closeMenu}>
+            Our Story
+          </NavLink>
+
+          <NavLink to="/menu" onClick={closeMenu}>
+            Menu
+          </NavLink>
+
+          <NavLink to="/experience" onClick={closeMenu}>
+            Experience
+          </NavLink>
+
+          <NavLink to="/contact" onClick={closeMenu}>
+            Contact
+          </NavLink>
+
+          {/* Mobile Reservation Button */}
+          <Link
+            to="/reservation"
             className="mobile-booking"
-            onClick={() => setMenuOpen(false)}
+            onClick={closeMenu}
           >
             Reserve a Table <ArrowUpRight size={16} />
-          </a>
+          </Link>
+
         </nav>
 
-        <a href="#reservation" className="navbar-booking">
+        {/* Desktop Reservation Button */}
+        <Link to="/reservation" className="navbar-booking">
           Reserve a Table <ArrowUpRight size={16} />
-        </a>
+        </Link>
 
+        {/* Mobile Toggle Button */}
         <button
           className="navbar-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -54,6 +67,7 @@ function Navbar() {
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
+
       </div>
     </header>
   );

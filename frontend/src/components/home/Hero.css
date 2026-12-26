@@ -6,16 +6,32 @@
   position: relative;
   display: flex;
   align-items: center;
-  background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=2000&q=85");
-  background-size: cover;
-  background-position: center;
   color: var(--color-ivory);
   overflow: hidden;
 }
 
+/* Background Image */
+.back-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.back-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Image Overlay */
 .hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
     linear-gradient(
       90deg,
@@ -30,9 +46,10 @@
     );
 }
 
+/* Hero Text */
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 850px;
   padding: 130px 10% 100px;
 }
@@ -75,6 +92,7 @@
   line-height: 1.9;
 }
 
+/* Hero Buttons */
 .hero-actions {
   display: flex;
   align-items: center;
@@ -90,7 +108,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
   transition: all var(--transition);
 }
@@ -114,9 +132,10 @@
   color: var(--color-gold);
 }
 
+/* Bottom Content */
 .hero-bottom {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   bottom: 35px;
   left: 6%;
   right: 6%;
@@ -144,11 +163,16 @@
   letter-spacing: 2px;
 }
 
+/* Responsive Design */
 @media (max-width: 600px) {
   .hero {
     min-height: 700px;
     height: 90vh;
-    background-position: 58% center;
+    background-position: center;
+  }
+
+  .back-image img {
+    object-position: 58% center;
   }
 
   .hero-content {

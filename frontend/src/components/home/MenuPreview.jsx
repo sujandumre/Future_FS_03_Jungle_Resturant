@@ -163,11 +163,11 @@ function MenuPreview() {
           })}
         </div>
 
-        <div className="menu-bottom">
+        {/* <div className="menu-bottom">
           <span />
           <p>FOOD · DRINKS · EXPERIENCES</p>
           <span />
-        </div>
+        </div> */}
 
         {/* Actual menu items */}
         <div className="menu-items-section" id="menu-items">
