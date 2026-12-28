@@ -2,19 +2,33 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+
+dotenv.config();
+
 const connectDB = require("./config/db");
 const reservationRoutes = require("./routes/reservationRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const menuRoutes = require("./routes/menuRoutes");
 const billRoutes = require("./routes/billRoutes");
-dotenv.config();
 
 const app = express();
+
+// Allowed frontend origins
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.CLIENT_URL,
+].filter(Boolean);
 
 // Middleware
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );
@@ -22,14 +36,13 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-
 // API Routes
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/bills", billRoutes);
 app.use("/api/menu", menuRoutes);
 
-// Health check route
+// Health check
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -37,7 +50,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Start server after database connection
+// Start server
 const startServer = async () => {
   try {
     await connectDB();
