@@ -67,7 +67,7 @@ function Footer() {
           e.preventDefault();
           window.scrollTo({ top: 0, behavior: "smooth" });
         }}>
-          {/* Back to Top <ArrowUp size={15} /> */}
+          Back to Top <ArrowUp size={15} />
         </a>
       </div>
     </footer>
