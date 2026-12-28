@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const BASE_URL = import.meta.env.VITE_API_URL.replace(/\/+$/, "");
-const API_URL = `${BASE_URL}/menu`;
+const API_URL = `${BASE_URL}/api/menu`;
 
 // Get all menu items
 export const getMenuItems = async () => {

@@ -56,7 +56,7 @@ function Reservation() {
       };
 
       const response = await axios.post(
-        `${API_URL}/reservations`,
+        `${API_URL}/api/reservations`,
         payload
       );
 
